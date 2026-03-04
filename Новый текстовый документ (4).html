@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоСервис "МоторПро" | Ремонт и Диагностика</title>
+    <style>
+        /* --- Основные стили --- */
+        :root {
+            --primary: #ff4500; /* Оранжевый акцент */
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Шапка --- */
+        header {
+            background: var(--dark);
+            color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .phone-btn {
+            background: var(--primary);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .phone-btn:hover { background: #e03e00; }
+
+        /* --- Главный экран (Hero) --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero h1 { font-size: 48px; margin-bottom: 20px; }
+        .hero p { font-size: 20px; margin-bottom: 30px; }
+
+        .cta-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- Услуги --- */
+        .services { padding: 80px 0; background: var(--light); }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 36px; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-card:hover { transform: translateY(-5px); }
+        .service-icon { font-size: 40px; margin-bottom: 20px; color: var(--primary); }
+
+        /* --- Преимущества --- */
+        .features { padding: 80px 0; }
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .feature-item { max-width: 300px; margin: 20px; }
+
+        /* --- Форма записи --- */
+        .booking {
+            background: var(--dark);
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .booking-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .booking-form input, .booking-form select {
+            padding: 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+
+        /* --- Контакты и Футер --- */
+        .footer {
+            background: #111;
+            color: #888;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 15px; }
+            .nav-links { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">🔧 МоторПро</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#features">О нас</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+79990000000" class="phone-btn">📞 +7 (999) 000-00-00</a>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <h1>Профессиональный ремонт вашего авто</h1>
+            <p>Диагностика, ТО и ремонт любой сложности с гарантией.</p>
+            <button class="cta-btn" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">Записаться на ремонт</button>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Компьютерная диагностика</h3>
+                    <p>Выявление неисправностей двигателя, ABS, SRS и других систем.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Ремонт ходовой</h3>
+                    <p>Замена амортизаторов, рычагов, сайлентблоков. Развал-схождение.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💧</div>
+                    <h3>Замена масла и фильтров</h3>
+                    <p>Экспресс-замена технических жидкостей за 30 минут.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Ремонт двигателя</h3>
+                    <p>Капитальный ремонт ДВС, замена ГРМ, ремонт головки блока.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">❄️</div>
+                    <h3>Заправка кондиционера</h3>
+                    <p>Диагностика герметичности, заправка фреоном и маслом.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔋</div>
+                    <h3>Автоэлектрика</h3>
+                    <p>Ремонт стартеров, генераторов, установка сигнализаций.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>🛡️ Гарантия</h3>
+                    <p>Даем гарантию на все виды работ до 12 месяцев.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>⏱️ Скорость</h3>
+                    <p>Соблюдаем оговоренные сроки ремонта.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>💰 Честные цены</h3>
+                    <p>Согласовываем стоимость до начала работ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма записи -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Записаться на сервис</h2>
+            <form class="booking-form" onsubmit="alert('Спасибо! Ваша заявка отправлена. Мы перезвоним вам в течение 15 минут.'); return false;">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Ваш телефон" required>
+                <select>
+                    <option>Выберите услугу</option>
+                    <option>Диагностика</option>
+                    <option>ТО / Замена масла</option>
+                    <option>Ремонт</option>
+                    <option>Другое</option>
+                </select>
+                <button type="submit" class="cta-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер / Контакты -->
+    <footer id="contacts" class="footer">
+        <div class="container">
+            <h3>📍 Адрес: г. Москва, ул. Примерная, д. 10</h3>
+            <p>🕒 Режим работы: Пн-Вс с 09:00 до 21:00</p>
+            <p>📧 Email: info@motorpro.ru</p>
+            <br>
+            <p>&copy; 2023 Автосервис "МоторПро". Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
